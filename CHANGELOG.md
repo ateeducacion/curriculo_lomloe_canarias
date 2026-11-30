@@ -9,6 +9,9 @@ Versiones: **parche** = correcciones de texto; **menor** = nodos nuevos o retira
 ### Añadido
 - Sitio: tarjeta para compartir enlaces (`og:image` de 1200×630 con el logo del ATE y una captura de la portada) y etiquetas Open Graph y Twitter en todas las páginas.
 
+### Corregido
+- Documentación, «Cómo se organiza el currículo»: el esquema y sus definiciones siguen ahora el texto de los decretos. La vinculación con los descriptores operativos es de la competencia específica, y la contribución, de cada criterio; el bloque competencial las integra, no «moviliza» descriptores. En Infantil, sin descriptores, los criterios remiten directamente a las competencias clave. La explicación del bloque competencial orienta sobre los saberes básicos, que se establecen aparte (flecha discontinua).
+
 ## [1.1.4] - 2026-11-27
 
 Los datos del currículo no cambian respecto a la 1.1.3 (mismos 15.438 nodos).
