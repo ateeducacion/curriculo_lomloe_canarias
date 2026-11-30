@@ -6,6 +6,10 @@ Versiones: **parche** = correcciones de texto; **menor** = nodos nuevos o retira
 
 ## [Sin publicar]
 
+## [1.1.5] - 2026-11-30
+
+Los datos del currículo no cambian respecto a la 1.1.4 (mismos 15.438 nodos).
+
 ### Añadido
 - Sitio: tarjeta para compartir enlaces (`og:image` de 1200×630 con el logo del ATE y una captura de la portada) y etiquetas Open Graph y Twitter en todas las páginas.
 
