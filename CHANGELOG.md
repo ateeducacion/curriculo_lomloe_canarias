@@ -6,6 +6,8 @@ Versiones: **parche** = correcciones de texto; **menor** = nodos nuevos o retira
 
 ## [Sin publicar]
 
+## [1.1.6] - 2026-12-22
+
 Los datos del currículo no cambian respecto a la 1.1.5 (mismos 15.438 nodos).
 
 ### Añadido
