@@ -81,7 +81,7 @@ mayúsculas ni puntuación. Se encontraron estas diferencias:
 | Educación Física, tercer ciclo de Primaria, 4.1 | 22067 | «ciertas dificultades e incorrecciones» | «cierta dificultad e incorrección» |
 | Lengua Castellana y Literatura, segundo ciclo de Primaria, 4.1 | 22109 | «lo que le limita» | «lo que lo limita» |
 | Geografía e Historia, 2.º ESO, 6.3 | 22685 | «cohesión socia» (errata) | «cohesión social» |
-| Historia y Geografía de Canarias, 3.º ESO, 4.1 | 22773 | «y hace búsquedas» | «y haciendo búsquedas» |
+| Historia y Geografía de Canarias, 3.º ESO, 4.1 | 22774 | «y hace búsquedas» | «y haciendo búsquedas» |
 | Lengua Castellana y Literatura, 1.º ESO, 10.1 | 22850 | «violencia» | «violenc» (errata) |
 | Segunda Lengua Extranjera, 3.º ESO, 5.1 | 23247 | «Identifica» | «dentifica» (errata) |
 
