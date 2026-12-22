@@ -19,7 +19,7 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 
-from . import correcciones, identidad, importar_proideac, validar
+from . import correcciones, identidad, importar_proideac, rubricas, validar
 from .comun import (CONFIG, DATOS, DIST, ETAPAS, INFORMES, RAIZ, RE_SECRETO, TIPOS,
                     descriptores_por_etapa, escribir_json, etiqueta, leer_json, leer_yaml, sha256)
 
@@ -174,12 +174,15 @@ def _resumen_md(corpus, avisos, resumen_corr, nuevos, resueltas, secretos, desfa
     return '\n'.join(l) + '\n'
 
 
-def _dist(corpus):
+def _dist(corpus, datos_rubricas):
     DIST.mkdir(exist_ok=True)
     corpus['corpus']['generado'] = datetime.date.today().isoformat()
     ruta = DIST / 'curriculo.json'
     escribir_json(ruta, corpus)
     (DIST / 'curriculo.json.sha256').write_text(f'{sha256(ruta)}  curriculo.json\n', encoding='utf-8')
+    ruta = DIST / 'rubricas.json'
+    escribir_json(ruta, {'version': corpus['corpus']['version'], **datos_rubricas})
+    (DIST / 'rubricas.json.sha256').write_text(f'{sha256(ruta)}  rubricas.json\n', encoding='utf-8')
     with zipfile.ZipFile(DIST / 'curriculo-csv.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         por_tipo = defaultdict(list)
         for n in corpus['nodos']:
@@ -205,10 +208,13 @@ def main(argv=None):
     args = p.parse_args(argv)
 
     corpus, avisos, resumen_corr = construir(args.version)
+    datos_rubricas, avisos_rubricas = rubricas.construir(corpus['nodos'])
+    avisos += avisos_rubricas
     errores, nuevos, resueltas = _clasificar(avisos)
     secretos = _escaneo_secretos()
 
     ficheros = _ficheros_datos(corpus)
+    ficheros['rubricas.json'] = json.dumps(datos_rubricas, ensure_ascii=False, indent=2) + '\n'
     desfase = []
     existentes = {str(r.relative_to(DATOS)) for r in DATOS.rglob('*.json')}
     for rel, contenido in ficheros.items():
@@ -231,7 +237,7 @@ def main(argv=None):
     md = _resumen_md(corpus, avisos, resumen_corr, nuevos, resueltas, secretos, desfase)
     (INFORMES / 'resumen.md').write_text(md, encoding='utf-8')
     if args.dist:
-        _dist(corpus)
+        _dist(corpus, datos_rubricas)
     print(md)
     return 1 if (nuevos or secretos or desfase) else 0
 

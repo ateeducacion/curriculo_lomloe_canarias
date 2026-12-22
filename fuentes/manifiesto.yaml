@@ -6,6 +6,9 @@
 # «secciones» indica qué rótulo del documento corresponde a qué materia y curso;
 # solo los documentos con fichero y secciones se contrastan en la CI.
 #
+# «rubricas» son las rúbricas oficiales de los criterios (fuentes/rubricas/), que lee
+# herramientas/rubricas.py. Enlaces de las páginas de rúbricas consultadas el 22-12-2026.
+#
 # Enlaces tomados de las páginas de currículos de la Consejería (consultadas el 03-11-2026).
 normas:
 - id: decreto-196-2022
@@ -50,6 +53,14 @@ normas:
   boletin_pdf: https://sede.gobiernodecanarias.org/boc/boc-a-2025-133-2484.pdf
   boletin_pdf_sha256: 9dac7f88e2e212d3fc5ed08eaf46989294ecac750d12a4ec7b05dc595c027a1c
   boletin_texto: boletines/decreto-86-2025.txt
+- id: resolucion-rubricas-2025
+  titulo: Resolución de 15 de mayo de 2025, por la que se establecen las rúbricas de los criterios de evaluación de las etapas de Educación Primaria y Educación Secundaria Obligatoria
+  boletin: BOC n.º 107, de 02-06-2025
+  url: https://www.gobiernodecanarias.org/boc/2025/107/2005.html
+- id: resolucion-rubricas-2026
+  titulo: Resolución de 2 de octubre de 2026, por la que se establecen las rúbricas de los criterios de evaluación de las etapas de Educación Infantil y de los ámbitos del Programa de Diversificación Curricular
+  boletin: BOC n.º 209, de 20-10-2026
+  url: https://www.gobiernodecanarias.org/boc/2026/209/3604.html
 anexos_competencias:
 - etapa: etapa:INF
   titulo: Anexo 1. Competencias clave en la Educación Infantil
@@ -1274,3 +1285,412 @@ documentos:
   descargado: '2026-11-04'
   materias:
   - BTA6
+rubricas:
+- id: rubricas-eso-educacion-plastica-visual-y-audiovisual
+  etapa: S
+  titulo: Rúbricas de Educación Plástica, Visual y Audiovisual (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515-rubricas-secundaria-educacionplasticavisualyaudiovisual.odt
+  fichero: rubricas/eso/20250515-rubricas-secundaria-educacionplasticavisualyaudiovisual.odt
+  sha256: 4df8d811d78c64a76c498d49dcf35efe7873b5339304c490f0705f1c48c9affe
+  descargado: '2026-12-22'
+- id: rubricas-eso-expresion-artistica
+  etapa: S
+  titulo: Rúbricas de Expresión Artística (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515-rubricas-secundaria-expresionartistica-cuarto-curso.odt
+  fichero: rubricas/eso/20250515-rubricas-secundaria-expresionartistica-cuarto-curso.odt
+  sha256: 42a62b97ff983515b837c482a7d600628b1a726905c1bcb31ad6282390b0a4e7
+  descargado: '2026-12-22'
+- id: rubricas-eso-formacion-y-orientacion-personal-y-profesional
+  etapa: S
+  titulo: Rúbricas de Formación y Orientación Personal y Profesional (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515-rubricas-secundaria-formacionyorientacionlaboral-cuarto-curso.odt
+  fichero: rubricas/eso/20250515-rubricas-secundaria-formacionyorientacionlaboral-cuarto-curso.odt
+  sha256: c79216635a77a06be0ed8b5fb8c8addb03420c8636103331a98e0e5c8e33a659
+  descargado: '2026-12-22'
+- id: rubricas-eso-biologia-y-geologia
+  etapa: S
+  titulo: Rúbricas de Biología y Geología (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-biologiaygeologia.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-biologiaygeologia.odt
+  sha256: 516ebfc97299352a21603367f8f8f2488879422be036605a5b0b3f46a16f2a98
+  descargado: '2026-12-22'
+- id: rubricas-eso-cultura-clasica
+  etapa: S
+  titulo: Rúbricas de Cultura Clásica (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-culturaclasica-tercer-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-culturaclasica-tercer-curso.odt
+  sha256: 311a6d48fa368b6eb8ad9fdd2303f8bdd0b1f245b9091b9ffe6ac9629c5cf610
+  descargado: '2026-12-22'
+- id: rubricas-eso-cultura-y-ciudadania-digital
+  etapa: S
+  titulo: Rúbricas de Cultura y Ciudadanía Digital (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-culturayciudadaniadigital-tercer-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-culturayciudadaniadigital-tercer-curso.odt
+  sha256: 633abe5145d801aab4a1bc9ab64aaaa4382e5bb37b98ab91f73613035dddb176
+  descargado: '2026-12-22'
+- id: rubricas-eso-digitalizacion
+  etapa: S
+  titulo: Rúbricas de Digitalización (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-digitalizacion-cuarto-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-digitalizacion-cuarto-curso.odt
+  sha256: 26528d0a7fc71fdf9a841ab75e9c152faa3e5df3a8df53bc3f16e0358696770e
+  descargado: '2026-12-22'
+- id: rubricas-eso-economia-personal-y-social
+  etapa: S
+  titulo: Rúbricas de Economía Personal y Social (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-economiapersonalysocial-tercer-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-economiapersonalysocial-tercer-curso.odt
+  sha256: 5a2c872ea756997714dd7f2925fafc6ac9d76e10eea6c8f66bda8bcdc65d4ea3
+  descargado: '2026-12-22'
+- id: rubricas-eso-economia-y-emprendimiento
+  etapa: S
+  titulo: Rúbricas de Economía y emprendimiento (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-economiayemprendimiento-cuarto-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-economiayemprendimiento-cuarto-curso.odt
+  sha256: 17ebcd55848e9cb9d9ca2747e87e826e960de6ccfc6612a6d6690e29a7e34549
+  descargado: '2026-12-22'
+- id: rubricas-eso-educacion-en-valores-civicos-y-eticos
+  etapa: S
+  titulo: Rúbricas de Educación en Valores Cívicos y Éticos (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-educacionenvalorescivicosyeticos-primer-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-educacionenvalorescivicosyeticos-primer-curso.odt
+  sha256: 85ff565bccebf7ae1eab51f6a1ff38d59a63cbd1c8c9079394234de6400ac39e
+  descargado: '2026-12-22'
+- id: rubricas-eso-educacion-fisica
+  etapa: S
+  titulo: Rúbricas de Educación Física (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-educacionfisica.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-educacionfisica.odt
+  sha256: c569c8cf659165a257ed50efcff5b048829443d28c53ceeccdf89f750553166f
+  descargado: '2026-12-22'
+- id: rubricas-eso-filosofia
+  etapa: S
+  titulo: Rúbricas de Filosofía (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-filosofia-cuarto-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-filosofia-cuarto-curso.odt
+  sha256: b1e138a652978f4b846c2d7e90fecc8287d60decd04f7fabff3fa9a29c47b369
+  descargado: '2026-12-22'
+- id: rubricas-eso-fisica-y-quimica
+  etapa: S
+  titulo: Rúbricas de Física y Química (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-fisicayquimica.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-fisicayquimica.odt
+  sha256: eee5712a43a5bafd1cc8fb4d2027d8c83daa6f860a4561b73e06adf802b28d77
+  descargado: '2026-12-22'
+- id: rubricas-eso-geografia-e-historia
+  etapa: S
+  titulo: Rúbricas de Geografía e Historia (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-geografiaehistoria.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-geografiaehistoria.odt
+  sha256: bbf3dae1bb8459973dee72a22be33e870a4b77109cfb60ef5dd59341b47ff92c
+  descargado: '2026-12-22'
+- id: rubricas-eso-historia-y-geografia-de-canarias
+  etapa: S
+  titulo: Rúbricas de Historia y Geografía de Canarias (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-historiay-geografiadecanarias-tercer-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-historiay-geografiadecanarias-tercer-curso.odt
+  sha256: 20cc2222edc98d07651c50e2e6f00a33bc9590f45fbda8694b8b2736e01e30f4
+  descargado: '2026-12-22'
+- id: rubricas-eso-latin
+  etapa: S
+  titulo: Rúbricas de Latín (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-latin-cuarto-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-latin-cuarto-curso.odt
+  sha256: fbfea0d9ec036ec93967f13cdfa19275e93738228b9eb8dcf0a5e236f6f8d3b5
+  descargado: '2026-12-22'
+- id: rubricas-eso-lengua-castellana-y-literatura
+  etapa: S
+  titulo: Rúbricas de Lengua Castellana y Literatura (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-lenguacastellanayliteratura.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-lenguacastellanayliteratura.odt
+  sha256: eab4c2255403f5c2854ad97f36b30384d771277c4280be74542a5cb2647e7b39
+  descargado: '2026-12-22'
+- id: rubricas-eso-lengua-extranjera
+  etapa: S
+  titulo: Rúbricas de Lengua extranjera (Inglés) (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-lenguaextranjera.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-lenguaextranjera.odt
+  sha256: 8034fd183d4f6f9cb143b808baed0f6305e28a346dda29ad8a8fda12f16c0728
+  descargado: '2026-12-22'
+- id: rubricas-eso-matematicas
+  etapa: S
+  titulo: Rúbricas de Matemáticas (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-matematicas.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-matematicas.odt
+  sha256: 98130430d5ed232b87fab8e633d09934e3df25aa41c46d25d963f8faa06b166d
+  descargado: '2026-12-22'
+- id: rubricas-eso-musica
+  etapa: S
+  titulo: Rúbricas de Música (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-musica.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-musica.odt
+  sha256: 7f838c8bc96b5203f447ed3278862c6646d3aeb5c3082798f78f4906a76fd1c1
+  descargado: '2026-12-22'
+- id: rubricas-eso-segunda-lengua-extranjera
+  etapa: S
+  titulo: Rúbricas de Segunda Lengua Extranjera (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-segundalenguaextranjera.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-segundalenguaextranjera.odt
+  sha256: 7f96f71905e035af27d5553e4ccff1c2a11b61aaeb84587bad5a48ff545f8b16
+  descargado: '2026-12-22'
+- id: rubricas-eso-tecnologia
+  etapa: S
+  titulo: Rúbricas de Tecnología (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-tecnologia-cuarto-curso.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-tecnologia-cuarto-curso.odt
+  sha256: 1ae2c272aabb1054ef70e7d478e5921aaa6c75aaa68abb17bb1b22c060e9d932
+  descargado: '2026-12-22'
+- id: rubricas-eso-tecnologia-y-digitalizacion
+  etapa: S
+  titulo: Rúbricas de Tecnología y Digitalización (ESO)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/eso-2025/20250515_rubricas-secundaria-tecnologiaydigitalizacion.odt
+  fichero: rubricas/eso/20250515_rubricas-secundaria-tecnologiaydigitalizacion.odt
+  sha256: 2325ee47245417657e8888274b4282e7cb03090b4c990ba828e4815b14f6266c
+  descargado: '2026-12-22'
+- id: rubricas-eso-ambito-cientifico-tecnologico-primer-curso
+  etapa: S
+  titulo: Rúbricas de Ámbito Científico-tecnológico (primer curso del PDC)
+  norma: resolucion-rubricas-2026
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/rubricas-pdc-2026/rubricas_pdc_ambito_cientifico_tecnologico_primer_curso.odt
+  fichero: rubricas/eso/rubricas_pdc_ambito_cientifico_tecnologico_primer_curso.odt
+  sha256: ca00477805d15d7b0c45d9e75515b2fdfd49f784b0af0e06b2395046122f6fd4
+  descargado: '2026-12-22'
+- id: rubricas-eso-ambito-cientifico-tecnologico-segundo-curso
+  etapa: S
+  titulo: Rúbricas de Ámbito Científico-tecnológico (segundo curso del PDC)
+  norma: resolucion-rubricas-2026
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/rubricas-pdc-2026/rubricas_pdc_ambito_cientifico_tecnologico_segundo_curso.odt
+  fichero: rubricas/eso/rubricas_pdc_ambito_cientifico_tecnologico_segundo_curso.odt
+  sha256: 53a3269e5f5535456f7f266752ac68e127c4521243d621e1509c6056883e1d38
+  descargado: '2026-12-22'
+- id: rubricas-eso-ambito-practico-segundo-curso
+  etapa: S
+  titulo: Rúbricas de Ámbito Práctico (segundo curso del PDC)
+  norma: resolucion-rubricas-2026
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/rubricas-pdc-2026/rubricas_pdc_ambito_practico_segundo_curso.odt
+  fichero: rubricas/eso/rubricas_pdc_ambito_practico_segundo_curso.odt
+  sha256: 0ebc000e45a2ba9a6f39500a8af0967f6ca7dce324914629bf3bb709250ce1b8
+  descargado: '2026-12-22'
+- id: rubricas-eso-ambito-linguistico-y-social-primer-curso
+  etapa: S
+  titulo: Rúbricas de Ámbito Lingüístico y Social (primer curso del PDC)
+  norma: resolucion-rubricas-2026
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/rubricas-pdc-2026/rubricas_pdc_ambito_socio_linguistico_primer_curso.odt
+  fichero: rubricas/eso/rubricas_pdc_ambito_socio_linguistico_primer_curso.odt
+  sha256: 1d7dcab387404b1472b06236451923104418c2ad41d65b38c54950ecea6030da
+  descargado: '2026-12-22'
+- id: rubricas-eso-ambito-linguistico-y-social-segundo-curso
+  etapa: S
+  titulo: Rúbricas de Ámbito Lingüístico y Social (segundo curso del PDC)
+  norma: resolucion-rubricas-2026
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/rubricas-pdc-2026/rubricas_pdc_ambito_socio_linguistico_segundo_curso.odt
+  fichero: rubricas/eso/rubricas_pdc_ambito_socio_linguistico_segundo_curso.odt
+  sha256: fe03257327770864d4f78ad998d80044c708c133b74b3613eb53db4b46e07fb6
+  descargado: '2026-12-22'
+- id: rubricas-primaria-matematicas-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Matemáticas (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515-rubricas-primaria-matematicas-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515-rubricas-primaria-matematicas-segundo-ciclo.odt
+  sha256: feb7b58930217fbfb26e7db719435af54ed848bd434a6fe26afb584ab8459bc9
+  descargado: '2026-12-22'
+- id: rubricas-primaria-matematicas-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Matemáticas (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515-rubricas-primaria-matematicas-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515-rubricas-primaria-matematicas-tercer-ciclo.odt
+  sha256: 8bef63ef4a7fbb7b18514b647d9bafbee99be5f8f188a0779aac0456c5a5ab9f
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-emocional-y-para-la-creatividad-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Emocional y para la Creatividad (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-educacionemocional-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-educacionemocional-primer-ciclo.odt
+  sha256: 2e1bfe62d4a59393dff94a8cbac8c7fd4818808b26abadb5e136a37e6d222e45
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-emocional-y-para-la-creatividad-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Emocional y para la Creatividad (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-educacionemocional-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-educacionemocional-segundo-ciclo.odt
+  sha256: 96a2437653f4cb0975cec33fda8442d448c814390543c14f072da19c6aa023a7
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-emocional-y-para-la-creatividad-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Emocional y para la Creatividad (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-educacionemocional-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-educacionemocional-tercer-ciclo.odt
+  sha256: 38af4539f092be7b155658f3cdcf4670f925c0f7b6188b0cc317a135e30d579c
+  descargado: '2026-12-22'
+- id: rubricas-primaria-conocimiento-del-medio-natural-social-y-cultural-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Conocimiento del Medio Natural, Social y cultural (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-conocimientodelmedio-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-conocimientodelmedio-primer-ciclo.odt
+  sha256: 9a5e96f5c9e863fa247b36fbdb646f59b0cf2b054fe8f76ff66da31283aca2f6
+  descargado: '2026-12-22'
+- id: rubricas-primaria-conocimiento-del-medio-natural-social-y-cultural-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Conocimiento del Medio Natural, Social y cultural (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-conocimientodelmedio-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-conocimientodelmedio-segundo-ciclo.odt
+  sha256: 0f505f0325151cf5a85e771c59ea2c5eb254da6c2828a5b0b9a2fec390d585d7
+  descargado: '2026-12-22'
+- id: rubricas-primaria-conocimiento-del-medio-natural-social-y-cultural-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Conocimiento del Medio Natural, Social y cultural (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-conocimientodelmedio-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-conocimientodelmedio-tercer-ciclo.odt
+  sha256: 501331adfbfbfe022982386bab7e79ccea9bc0e579ce71fe8e34c553c60707a8
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-artistica-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Artística (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionartistica-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionartistica-primer-ciclo.odt
+  sha256: a66de9aff460e725fc158ef0cbe9951a7f30d0f29f2ead9ef2942ec6281c68fd
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-artistica-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Artística (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionartistica-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionartistica-segundo-ciclo.odt
+  sha256: 76f223ae6cd381c295e8f31041a218b15605b2e801ae256c1a7e78c852285db4
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-artistica-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Artística (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionartistica-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionartistica-tercer-ciclo.odt
+  sha256: 2bdf0461d61059d1811f960ce4b12f6164980ffe20dba56d765e6a1cd95be2c1
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-fisica-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Física (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionfisica-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionfisica-primer-ciclo.odt
+  sha256: dba2a28140a73cb1720da49c41cf21d4a5a1f3361a870f74f5d338ef2b0ae17a
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-fisica-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Física (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionfisica-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionfisica-segundo-ciclo.odt
+  sha256: 78b03b890daf5e36e483700490c7fca219bcebbf05e143502f9e497366609d3e
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-fisica-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación Física (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-educacionfisica-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-educacionfisica-tercer-ciclo.odt
+  sha256: b2cfecbcee687d63381e8503931da529ef2a87b4fa98cec20d04b9e3d783a0cd
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-castellana-y-literatura-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua Castellana y Literatura (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguacastellanayliteratura-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguacastellanayliteratura-primer-ciclo.odt
+  sha256: 7a05a617c13dc4752d30f0b6595ff01f8c13b037b11ae84edc8662c7658d46ca
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-castellana-y-literatura-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua Castellana y Literatura (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguacastellanayliteratura-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguacastellanayliteratura-segundo-ciclo.odt
+  sha256: 71641262f7dfce7df29192eb593ac92e1a98a6b033366c8c198b9c3644e464f1
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-castellana-y-literatura-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua Castellana y Literatura (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguacastellanayliteratura-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguacastellanayliteratura-tercer-ciclo.odt
+  sha256: 1e71d83b5f90bc3654392d22a182f8a5fe26084cca6aca4153684cfb21a056ea
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-extranjera-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua extranjera (Inglés) (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguaextranjeraingles-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguaextranjeraingles-primer-ciclo.odt
+  sha256: e87524937bf65ca1864074dd14566908f087ced71084498f839ad71b96b049e6
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-extranjera-segundo-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua extranjera (Inglés) (segundo ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguaextranjeraingles-segundo-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguaextranjeraingles-segundo-ciclo.odt
+  sha256: 104e4e7861347355878003a136769a1b955cd38fcf3b1a82ce610abc9b43b298
+  descargado: '2026-12-22'
+- id: rubricas-primaria-lengua-extranjera-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Lengua extranjera (Inglés) (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-lenguaextranjeraingles-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-lenguaextranjeraingles-tercer-ciclo.odt
+  sha256: 5f5db07bfe17cc9d850fa4d6d94907b98955cb9d705c85bdbba600c9ee05de71
+  descargado: '2026-12-22'
+- id: rubricas-primaria-matematicas-primer-ciclo
+  etapa: P
+  titulo: Rúbricas de Matemáticas (primer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-matematicas-primer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-matematicas-primer-ciclo.odt
+  sha256: faae41048c98f39fa8d72070b903fe5a351267fc85f8d9e75cb1e9cb5c2bebdd
+  descargado: '2026-12-22'
+- id: rubricas-primaria-segunda-lengua-extranjera-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Segunda Lengua Extranjera (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-segundalenguaextranjera-tercer-ciclo.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-segundalenguaextranjera-tercer-ciclo.odt
+  sha256: e215b24440c57cbdf131ed5b0c1b6259cd26aa1d1d5897cc1995f0e475eb3578
+  descargado: '2026-12-22'
+- id: rubricas-primaria-educacion-en-valores-civicos-y-eticos-tercer-ciclo
+  etapa: P
+  titulo: Rúbricas de Educación en Valores Cívicos y Éticos (tercer ciclo de Primaria)
+  norma: resolucion-rubricas-2025
+  url_odt: https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/rubricas/primaria-2025/20250515_rubricas-primaria-valorescivicosyeticos.odt
+  fichero: rubricas/primaria/20250515_rubricas-primaria-valorescivicosyeticos.odt
+  sha256: 675cb5495cd8c111a39a48dfd320ad9507e5feeec5ca2a2d501157f033870d44
+  descargado: '2026-12-22'

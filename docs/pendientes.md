@@ -20,6 +20,17 @@ en origen:
 - **ODT, Filosofía (Bachillerato):** el documento anida tres saberes de III.1.8 bajo
   III.1.8.4; el corpus los mantiene al mismo nivel, con los códigos de ProIDEAC (corrección
   0015). Respetar la jerarquía del documento cambiaría identificadores.
+- **Rúbricas (ODT y anexo II del BOC), Lengua Extranjera, 2.º ESO:** la del criterio 3.2 lleva los
+  descriptores del 4.1. No se incluye en `rubricas.json`.
+- **Rúbricas, encabezados y números:** falta el encabezado de 3.º en Biología y Geología y el de
+  4.º en Lengua Castellana y Literatura (ESO), y en Física y Química de 2.º el criterio 4.2 figura
+  como 4.1. Se asignan a su criterio (`config/excepciones_rubricas.yaml`).
+- **Rúbricas, Física y Química, 2.º ESO, criterio 4.1:** desde «Suficiente/Bien», los descriptores
+  empiezan por «Elige y utiliza…», como los de 3.º. Se publican tal cual. ¿Errata?
+- **Rúbricas, Segunda Lengua Extranjera, tercer ciclo de Primaria, criterio 2.2:** «Insuficiente» y
+  «Suficiente/Bien» tienen el mismo descriptor. Se publican tal cual.
+- **Rúbricas, texto de los criterios:** en 213 criterios, sobre todo de Primaria, el que imprime la
+  rúbrica no es palabra por palabra el del currículo (`informes/validacion.json`).
 - **Exportación de ProIDEAC:** una clave de bloque de saberes (Primaria, Educación Física, 1.º)
   contenía una credencial, ya revocada (03-11-2026); se eliminó de la copia del repositorio y
   la CI bloquea cualquier cadena con formato de credencial. Conviene que el proceso de

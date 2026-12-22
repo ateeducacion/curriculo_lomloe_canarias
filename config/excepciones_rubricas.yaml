@@ -1,0 +1,32 @@
+# Rúbricas oficiales que el documento publica bajo un encabezado o un número que no es el suyo, o
+# con los descriptores de otro criterio.
+#
+# `codigo` es el que resulta del encabezado y el número impresos. Con `criterio`, la rúbrica se
+# asigna a ese otro, y solo si el texto del criterio que imprime es el de ese nodo del corpus. Sin
+# `criterio`, la rúbrica se excluye. Si una excepción deja de hacer falta, la construcción falla
+# (`excepcion_rubrica_no_valida`) para que se retire.
+excepciones:
+  - fuente: rubricas-eso-biologia-y-geologia
+    codigo: SBIG01CE1.1
+    criterio: SBIG03CE1.1
+    motivo: >-
+      A la primera rúbrica de 3.º le falta el encabezado y queda bajo el de 1.º. El criterio impreso
+      («Analizar conceptos y procesos…») es el 1.1 de 3.º.
+  - fuente: rubricas-eso-lengua-castellana-y-literatura
+    codigo: SLCL03CE1.1
+    criterio: SLCL04CE1.1
+    motivo: >-
+      A la primera rúbrica de 4.º le falta el encabezado y queda bajo el de 3.º. El criterio impreso
+      («Reconocer, valorar y respetar…») es el 1.1 de 4.º.
+  - fuente: rubricas-eso-fisica-y-quimica
+    codigo: SFYQ02CE4.1
+    criterio: SFYQ02CE4.2
+    motivo: >-
+      El documento numera dos criterios de 2.º como 4.1. El segundo («Trabajar con los medios
+      propuestos…») es el 4.2.
+  - fuente: rubricas-eso-lengua-extranjera
+    codigo: SLNT02CE3.2
+    motivo: >-
+      Los cuatro descriptores son los del criterio 4.1 («Infiere y explica textos, conceptos y
+      comunicaciones…»), no los del 3.2 («Seleccionar, organizar y utilizar…»). El anexo II del BOC
+      tiene la misma errata, así que no hay un texto oficial con el que corregirla.

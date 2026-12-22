@@ -31,6 +31,9 @@
 | aviso | explicacion_repetida_entre_cursos | 2 |
 | aviso | numeracion_saberes | 2 |
 | aviso | registro_repetido | 1 |
+| aviso | rubrica_excluida | 1 |
+| aviso | rubrica_niveles_iguales | 1 |
+| aviso | rubrica_texto_distinto | 213 |
 | aviso | saber_con_hijos | 51 |
 | aviso | saber_sin_numeracion | 1 |
 | aviso | texto_en_conflicto | 27 |

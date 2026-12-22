@@ -6,6 +6,10 @@ Versiones: **parche** = correcciones de texto; **menor** = nodos nuevos o retira
 
 ## [Sin publicar]
 
+### Añadido
+- `rubricas.json` (y su sha256): las rúbricas oficiales de los criterios de evaluación de Primaria, ESO y los ámbitos de diversificación, con los cuatro descriptores de cada una y los criterios a los que corresponde. Se extraen de los 51 ODT de la Consejería (resoluciones de 15 de mayo de 2025 y de 2 de octubre de 2026), que quedan en `fuentes/rubricas/`. `curriculo.json` no cambia.
+- Validación: cada rúbrica se comprueba con el texto de su criterio en el corpus. Las erratas de los documentos están en `config/excepciones_rubricas.yaml`.
+
 ## [1.1.6] - 2026-12-22
 
 Los datos del currículo no cambian respecto a la 1.1.5 (mismos 15.438 nodos).

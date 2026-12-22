@@ -38,6 +38,29 @@ El lector de ODT está probado con los formatos de Infantil, Primaria, ESO, Bach
 los ámbitos de diversificación (estos con `secciones` en el manifiesto, porque sus rótulos
 —«Curso 1.º. Ámbito…»— no siguen el curso de la ESO).
 
+## Rúbricas oficiales
+
+Los ODT de las rúbricas se registran igual, pero van en `fuentes/rubricas/<etapa>/` y en la
+sección `rubricas` del manifiesto (`id`, `etapa`, `titulo`, `norma` y `url_odt`). `construir` los
+lee y escribe `datos/rubricas.json`. La materia, el curso y el número salen del encabezado y del
+criterio que imprime cada tabla, y se comprueban con el corpus:
+
+| Regla | Nivel | Qué pasa |
+|---|---|---|
+| `rubrica_no_reconocida` | error | La tabla no tiene criterio, los cuatro niveles y cuatro descriptores |
+| `rubrica_sin_criterio` | error | El encabezado y el número no corresponden a ningún criterio del corpus |
+| `rubrica_repetida` | error | Dos rúbricas dan el mismo criterio |
+| `rubrica_de_otro_criterio` | error | El criterio impreso o los descriptores son los de otro criterio de la materia |
+| `excepcion_rubrica_no_valida` | error | Una excepción ya no se aplica |
+| `rubrica_texto_distinto` | aviso | El criterio impreso no coincide palabra por palabra con el del corpus |
+| `rubrica_niveles_iguales` | aviso | Dos niveles tienen el mismo descriptor |
+| `rubrica_excluida` | aviso | Una excepción deja fuera la rúbrica |
+| `criterio_sin_rubrica` | aviso | Un criterio de Primaria o ESO no tiene rúbrica publicada |
+
+Los detalles están en `informes/validacion.json`. Si el error es del documento, anótalo en
+`config/excepciones_rubricas.yaml` con el motivo: ahí se asigna la rúbrica a su criterio o se
+excluye. Los descriptores no se corrigen.
+
 ## Textos del BOC
 
 `fuentes/boletines/` guarda el texto de cada decreto tal como lo extrae `pdftotext` (poppler,
@@ -179,7 +202,7 @@ sin caché.
    `publicaciones/X.Y.Z.csv`; súbelo en el mismo PR).
 2. Fusiona en `main` con la CI en verde.
 3. Crea la etiqueta: `git tag v1.0.0 && git push origin v1.0.0`. El flujo «Publicar versión»
-   vuelve a comprobarlo todo, crea la *release* con `curriculo.json`, los CSV,
+   vuelve a comprobarlo todo, crea la *release* con `curriculo.json`, `rubricas.json`, los CSV,
    `curriculo.ttl` (con sus sha256) y el vocabulario `cur.ttl`, y despliega en GitHub Pages el
    sitio que hace resolubles las URIs y sirve de visor (`herramientas/sitio/`); al final comprueba que
    responden. Requiere Pages con *Source: GitHub Actions* y que el entorno `github-pages` admita las

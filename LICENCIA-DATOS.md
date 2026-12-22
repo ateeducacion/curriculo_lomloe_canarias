@@ -4,14 +4,14 @@ El repositorio tiene dos licencias:
 
 - **Código** (`herramientas/`, `esquema/`, `tests/`, `.github/`): GNU GPL 3.0, ver [`LICENSE`](LICENSE).
 - **Datos** (`datos/`, `correcciones/`, `config/`, `vocabulario/`, `publicaciones/` y los ficheros publicados en
-  cada versión: `curriculo.json`, los CSV, `curriculo.ttl`, `cur.ttl` y las demás
+  cada versión: `curriculo.json`, `rubricas.json`, los CSV, `curriculo.ttl`, `cur.ttl` y las demás
   exportaciones): [Creative Commons Reconocimiento
   4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es).
 
 ## Qué cubre la licencia de los datos
 
 Los textos curriculares (enunciados de competencias, criterios de evaluación, saberes
-básicos, explicaciones) proceden de disposiciones publicadas en el Boletín Oficial de
+básicos, explicaciones, rúbricas) proceden de disposiciones publicadas en el Boletín Oficial de
 Canarias. Según el artículo 13 del Texto Refundido de la Ley de Propiedad Intelectual
 (Real Decreto Legislativo 1/1996), **las disposiciones legales y reglamentarias no son
 objeto de propiedad intelectual**: esos textos son de libre uso y esta licencia no
