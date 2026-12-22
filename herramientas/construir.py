@@ -111,7 +111,8 @@ def construir(version=None):
         },
         'nodos': lista,
     }
-    avisos = (imp.avisos + av_corr + validar.validar(corpus, descriptores_por_etapa())
+    excepciones = leer_yaml(CONFIG / 'excepciones_cobertura.yaml').get('excepciones') or []
+    avisos = (imp.avisos + av_corr + validar.validar(corpus, descriptores_por_etapa(), excepciones)
               + identidad.comprobar(lista))
     return corpus, avisos, resumen_corr
 
@@ -166,8 +167,10 @@ def _resumen_md(corpus, avisos, resumen_corr, nuevos, resueltas, secretos, desfa
         l.append(f'- **Posibles secretos en el repositorio:** {", ".join(secretos)}')
     if desfase:
         l.append(f'- **datos/ no está al día** ({len(desfase)} ficheros). Ejecuta `python -m herramientas.construir`.')
-    l += ['', '## Correcciones', '', '| Fichero | Estado | Cambios | Título |', '|---|---|---|---|']
-    l += [f"| {c['fichero']} | {c['estado']} | {c['cambios']} | {c['titulo']} |" for c in resumen_corr]
+    l += ['', '## Correcciones', '', '| Fichero | Estado | Cambios | Sustituye a | Título |',
+          '|---|---|---|---|---|']
+    l += [f"| {c['fichero']} | {c['estado']} | {c['cambios']} | {', '.join(map(str, c['sustituye'])) or '—'} | "
+          f"{c['titulo']} |" for c in resumen_corr]
     return '\n'.join(l) + '\n'
 
 

@@ -6,6 +6,16 @@ Versiones: **parche** = correcciones de texto; **menor** = nodos nuevos o retira
 
 ## [Sin publicar]
 
+Los datos del currículo no cambian respecto a la 1.1.5 (mismos 15.438 nodos).
+
+### Añadido
+- Validación: dos correcciones aprobadas que se contradicen son un error (`correccion_en_conflicto`), también dentro de un mismo fichero. Una corrección declara que prevalece sobre otra con `sustituye: ['<id>']` (#30).
+- Validación: reglas de cobertura. Cada competencia tiene criterios en cada curso de su materia, cada bloque competencial contiene criterios de las competencias que agrupa y cada materia en un curso tiene saberes. Las cuatro excepciones que establecen los decretos 30/2023 y 86/2025 están en `config/excepciones_cobertura.yaml` (#30).
+- Pruebas basadas en propiedades (Hypothesis) de las correcciones y de la identidad entre versiones (#30).
+
+### Cambiado
+- El resultado de aplicar las correcciones ya no depende del orden de los ficheros ni del de sus cambios. Las seis correcciones que rehacían o cambiaban lo que otra había puesto lo declaran con `sustituye` (0212, 0214, 0216, 0221, 0225 y 0229), y la 0237 da un solo valor al enunciado de `ce:PC9NC1` (#30).
+
 ## [1.1.5] - 2026-11-30
 
 Los datos del currículo no cambian respecto a la 1.1.4 (mismos 15.438 nodos).

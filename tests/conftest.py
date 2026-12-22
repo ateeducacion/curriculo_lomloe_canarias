@@ -4,6 +4,8 @@ from xml.sax.saxutils import escape
 
 import pytest
 
+from herramientas.construir import construir
+
 CABECERA = ('<?xml version="1.0" encoding="UTF-8"?>'
             '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
             'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" '
@@ -31,6 +33,12 @@ def tabla(*filas):
         '<table:table-row>' + ''.join(f'<table:table-cell>{"".join(p(x) for x in celda)}</table:table-cell>'
                                       for celda in fila) + '</table:table-row>'
         for fila in filas) + '</table:table>')
+
+
+@pytest.fixture(scope='session')
+def construccion():
+    """El corpus real, sus avisos y el resumen de correcciones. Se construye una vez: no lo modifiques."""
+    return construir()
 
 
 @pytest.fixture

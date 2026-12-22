@@ -68,10 +68,9 @@ def test_explicacion_repetida_solo_fuera_del_ciclo():
     assert avisos == {'bc:PLCL02BC1', 'bc:IART03BC1', 'bc:SMAT01BC1'}
 
 
-def test_uri_base_en_los_metadatos():
-    from herramientas.construir import construir
+def test_uri_base_en_los_metadatos(construccion):
     from herramientas.exportar_rdf import base_uri
-    corpus, avisos, _ = construir()
+    corpus, avisos, _ = construccion
     assert corpus['corpus']['uri_base'] == base_uri()
     assert not [a for a in avisos if a['regla'] == 'esquema']
 
