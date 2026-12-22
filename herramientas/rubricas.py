@@ -14,7 +14,7 @@ import zipfile
 from collections import defaultdict
 from functools import lru_cache
 
-from .comun import CONFIG, FUENTES, leer_yaml, materias_config
+from .comun import CONFIG, FUENTES, leer_yaml, materias_config, sha256
 from .contrastar import _norma
 from .odt import NS, TB, T, _parrafos_celda, _texto
 
@@ -99,7 +99,10 @@ def extraer(nodos, fuentes, excepciones=(), materias=None, raiz=FUENTES):
         avisos.append({'regla': regla, 'nivel': nivel, 'nodo': nodo, 'detalle': detalle})
 
     for f in fuentes:
-        for n, t in enumerate(leer(raiz / f['fichero']), 1):
+        ruta = raiz / f['fichero']
+        if sha256(ruta) != f['sha256']:
+            aviso('rubrica_fuente_alterada', 'error', f['id'], f"{f['fichero']}: el sha256 no es el del manifiesto")
+        for n, t in enumerate(leer(ruta), 1):
             donde = f"{f['id']}, tabla {n} ({t['encabezado']}, {t['numero']})"
             if t['descriptores'] is None:
                 aviso('rubrica_no_reconocida', 'error', f"{f['id']}#{n}", f'{donde}: no tiene la estructura esperada')
@@ -140,7 +143,7 @@ def extraer(nodos, fuentes, excepciones=(), materias=None, raiz=FUENTES):
 
     for c in criterios:
         if c.startswith(('crit:P', 'crit:S')) and c not in tratados:
-            aviso('criterio_sin_rubrica', 'aviso', c, 'ningún documento publica su rúbrica')
+            aviso('criterio_sin_rubrica', 'error', c, 'ningún documento publica su rúbrica')
     for i, x in enumerate(excepciones):
         if i not in usadas:
             aviso('excepcion_rubrica_no_valida', 'error', x['codigo'],

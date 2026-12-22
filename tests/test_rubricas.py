@@ -4,7 +4,7 @@ import pytest
 from conftest import p, tabla
 
 from herramientas import rubricas
-from herramientas.comun import DATOS
+from herramientas.comun import DATOS, sha256
 
 MATERIAS = {(f['etapa'], f['codigo']): f for f in [
     {'etapa': 'S', 'codigo': 'BIG', 'codigo_en_identificadores': 'BIG', 'denominacion': 'Biología y Geología',
@@ -19,7 +19,7 @@ MATERIAS = {(f['etapa'], f['codigo']): f for f in [
     {'etapa': 'P', 'codigo': 'PLW', 'codigo_en_identificadores': 'LNT', 'denominacion': 'Lengua extranjera (Inglés)',
      'cursos': 'P05|P06'}]}
 BIO1 = 'RÚBRICA – BIOLOGÍA Y GEOLOGÍA – 1º ESO'
-FUENTE = {'id': 'f', 'titulo': 'Rúbricas', 'url_odt': 'https://example.org/doc.odt', 'sha256': '0', 'fichero': 'doc.odt'}
+FUENTE = {'id': 'f', 'titulo': 'Rúbricas', 'url_odt': 'https://example.org/doc.odt', 'fichero': 'doc.odt'}
 PAISAJE = 'Valorar la importancia del paisaje canario como patrimonio natural'
 MODELOS = 'Explicar conceptos y procesos biológicos interpretando información científica'
 NODOS = [{'id': f'crit:{c}', 'tipo': 'CriterioEvaluacion', 'definition': d} for c, d in [
@@ -39,13 +39,14 @@ def niveles_de(texto):
 def extraer(crear_odt):
     def f(*partes, excepciones=(), nodos=NODOS):
         ruta = crear_odt(*partes)
-        datos, avisos = rubricas.extraer(nodos, [FUENTE], excepciones, MATERIAS, ruta.parent)
+        fuente = {**FUENTE, 'sha256': sha256(ruta)}
+        datos, avisos = rubricas.extraer(nodos, [fuente], excepciones, MATERIAS, ruta.parent)
         return datos['rubricas'], {(a['regla'], a['nivel'], a['nodo']) for a in avisos}
     return f
 
 
 COMPLETA = (p(BIO1), rubrica(f'1.1 {MODELOS}', niveles_de(MODELOS)), p(BIO1), rubrica(f'6. 1. {PAISAJE}', niveles_de(PAISAJE)))
-SIN_3 = ('criterio_sin_rubrica', 'aviso', 'crit:SBIG03CE1.1')
+SIN_3 = ('criterio_sin_rubrica', 'error', 'crit:SBIG03CE1.1')
 
 
 @pytest.mark.parametrize('encabezado, esperado', [
@@ -73,6 +74,20 @@ def test_rubricas_y_criterios_sin_rubrica(extraer):
 def test_parrafos_de_un_descriptor(extraer):
     r, _ = extraer(p(BIO1), rubrica(f'1.1 {MODELOS}', [[MODELOS + '.', 'Segunda parte.'], *niveles_de(MODELOS)[1:]]))
     assert r[0]['descriptores'][0] == f'{MODELOS}. Segunda parte.'
+
+
+def test_espacios_invisibles(extraer):
+    r, _ = extraer(p(BIO1), rubrica(f'1.1 {MODELOS}', [f'1.1.\u2003{MODELOS} \u200b\u200bcon errores', *niveles_de(MODELOS)[1:]]))
+    assert r[0]['descriptores'][0] == f'1.1. {MODELOS} con errores'
+
+
+def test_documento_alterado(crear_odt):
+    """El sha256 que se publica es el del manifiesto: el fichero tiene que ser ese."""
+    ruta = crear_odt(*COMPLETA)
+    fuente = {**FUENTE, 'sha256': sha256(ruta)}
+    crear_odt(*COMPLETA, p('Añadido'))
+    _, avisos = rubricas.extraer(NODOS, [fuente], (), MATERIAS, ruta.parent)
+    assert ('rubrica_fuente_alterada', 'error', 'f') in {(a['regla'], a['nivel'], a['nodo']) for a in avisos}
 
 
 @pytest.mark.parametrize('mala', [
@@ -128,7 +143,7 @@ def test_rubricas_publicadas(construccion):
     assert datos == json.loads((DATOS / 'rubricas.json').read_text(encoding='utf-8'))
     assert not [a for a in avisos if a['nivel'] == 'error']
     con_rubrica = [c for r in datos['rubricas'] for c in r['criterios']]
-    excluidos = [a['nodo'] for a in avisos if a['regla'] in ('rubrica_excluida', 'criterio_sin_rubrica')]
+    excluidos = [a['nodo'] for a in avisos if a['regla'] == 'rubrica_excluida']
     esperados = [n['id'] for n in nodos if n['tipo'] == 'CriterioEvaluacion' and n['etapa'] in ('etapa:PRI', 'etapa:ESO')
                  and not n.get('obsoleto')]
     assert sorted(con_rubrica + excluidos) == sorted(esperados)

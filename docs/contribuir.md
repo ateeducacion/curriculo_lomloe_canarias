@@ -47,15 +47,16 @@ criterio que imprime cada tabla, y se comprueban con el corpus:
 
 | Regla | Nivel | Qué pasa |
 |---|---|---|
+| `rubrica_fuente_alterada` | error | El fichero no es el del manifiesto: su sha256 es otro |
 | `rubrica_no_reconocida` | error | La tabla no tiene criterio, los cuatro niveles y cuatro descriptores |
 | `rubrica_sin_criterio` | error | El encabezado y el número no corresponden a ningún criterio del corpus |
 | `rubrica_repetida` | error | Dos rúbricas dan el mismo criterio |
 | `rubrica_de_otro_criterio` | error | El criterio impreso o los descriptores son los de otro criterio de la materia |
 | `excepcion_rubrica_no_valida` | error | Una excepción ya no se aplica |
+| `criterio_sin_rubrica` | error | Un criterio de Primaria o ESO no tiene rúbrica ni una excepción que lo explique |
 | `rubrica_texto_distinto` | aviso | El criterio impreso no coincide palabra por palabra con el del corpus |
 | `rubrica_niveles_iguales` | aviso | Dos niveles tienen el mismo descriptor |
 | `rubrica_excluida` | aviso | Una excepción deja fuera la rúbrica |
-| `criterio_sin_rubrica` | aviso | Un criterio de Primaria o ESO no tiene rúbrica publicada |
 
 Los detalles están en `informes/validacion.json`. Si el error es del documento, anótalo en
 `config/excepciones_rubricas.yaml` con el motivo: ahí se asigna la rúbrica a su criterio o se

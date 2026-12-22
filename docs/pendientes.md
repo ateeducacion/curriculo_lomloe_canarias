@@ -25,8 +25,12 @@ en origen:
 - **Rúbricas, encabezados y números:** falta el encabezado de 3.º en Biología y Geología y el de
   4.º en Lengua Castellana y Literatura (ESO), y en Física y Química de 2.º el criterio 4.2 figura
   como 4.1. Se asignan a su criterio (`config/excepciones_rubricas.yaml`).
-- **Rúbricas, Física y Química, 2.º ESO, criterio 4.1:** desde «Suficiente/Bien», los descriptores
-  empiezan por «Elige y utiliza…», como los de 3.º. Se publican tal cual. ¿Errata?
+- **Rúbricas, Física y Química, 2.º ESO, criterio 4.1:** los descriptores de «Suficiente/Bien»,
+  «Notable» y «Sobresaliente» son los del 4.1 de 3.º, salvo un punto final. Se publican tal cual.
+  ¿Errata?
+- **Rúbricas (ODT y BOC), Ámbito Científico-Tecnológico, 2.º PDC, criterios 1.1 y 3.1:** los cuatro
+  descriptores son los de 1.º PDC, aunque el criterio cambia. El 3.1, por ejemplo, añade la
+  resiliencia y la autoestima, que no aparecen en ellos. Se publican tal cual. ¿Errata?
 - **Rúbricas, Segunda Lengua Extranjera, tercer ciclo de Primaria, criterio 2.2:** «Insuficiente» y
   «Suficiente/Bien» tienen el mismo descriptor. Se publican tal cual.
 - **Rúbricas, texto de los criterios:** en 213 criterios, sobre todo de Primaria, el que imprime la
@@ -60,6 +64,26 @@ enunciado cambia según el curso guardan el de cada curso en `enunciados_curso` 
 0263–0266); al hacerlo aparecieron cuatro enunciados que la explicación «limitación del modelo»
 ocultaba y se corrigieron con el ODT (0267–0269; en Cultura Científica la competencia 2 repetía
 el enunciado de la 1).
+
+## Diferencias de las rúbricas con el BOC
+
+`rubricas.json` tiene el texto de los ODT. Se compararon los descriptores de sus 1155 tablas con los
+del BOC (núm. 107, de 2 de junio de 2025, y núm. 209, de 20 de octubre de 2026), sin contar tildes,
+mayúsculas ni puntuación. Se encontraron estas diferencias:
+
+| Rúbrica | Página del BOC | ODT | BOC |
+|---|---|---|---|
+| Física y Química, 3.º ESO, 4.2 | 22580 | Cuatro descriptores | Los cuatro en blanco, y el criterio figura como 4.1 |
+| Segunda Lengua Extranjera, 1.º ESO, 2.3 | 23213 | Con ayuda «siempre» (Insuficiente), «ocasionalmente» (Notable) y «rara vez» (Sobresaliente) | «srara vez», «habitualmente» y «siempre» |
+| Ámbito Lingüístico y Social, 1.º PDC, 2.2 | 37708 | Notable: «escritas adecuadamente acabadas». Sobresaliente: «escritas con un acabado destacable» | «escritas sin errores destacables y adecuadamente acabadas» y «escritas sin errores y con un acabado destacable» |
+| Ámbito Lingüístico y Social, 2.º PDC, 1.4 | 37730 | Respuesta «someramente» (Insuficiente), «notablemente» (Notable) y «sumamente informada» (Sobresaliente) | «adecuadamente informada» en los tres, como en Suficiente/Bien |
+| Expresión Artística, 4.º ESO, todas | 22527 a 22543 | Los descriptores empiezan por el número del criterio | Sin número |
+| Educación Física, tercer ciclo de Primaria, 4.1 | 22067 | «ciertas dificultades e incorrecciones» | «cierta dificultad e incorrección» |
+| Lengua Castellana y Literatura, segundo ciclo de Primaria, 4.1 | 22109 | «lo que le limita» | «lo que lo limita» |
+| Geografía e Historia, 2.º ESO, 6.3 | 22685 | «cohesión socia» (errata) | «cohesión social» |
+| Historia y Geografía de Canarias, 3.º ESO, 4.1 | 22773 | «y hace búsquedas» | «y haciendo búsquedas» |
+| Lengua Castellana y Literatura, 1.º ESO, 10.1 | 22850 | «violencia» | «violenc» (errata) |
+| Segunda Lengua Extranjera, 3.º ESO, 5.1 | 23247 | «Identifica» | «dentifica» (errata) |
 
 ## Erratas del BOC
 
