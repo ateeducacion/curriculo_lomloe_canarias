@@ -118,6 +118,11 @@ ninguna de las dos. Se resuelve según el caso:
 
   La 0225 manda solo donde las dos coinciden; el resto de la 0208 se sigue aplicando. Si A
   sustituye a B y B a C, A también prevalece sobre C.
+
+  **Ojo al editar una corrección que ya sustituye a otra, o que ya está sustituida:** la
+  declaración vale para la corrección entera, no para un nodo concreto. Si añades un cambio que
+  choca con la otra, no habrá error: prevalecerá la que tiene `sustituye`. Antes de editarla,
+  revisa la columna «Sustituye a» del informe y comprueba que es lo que quieres.
 - **Dentro de un mismo fichero:** deja un solo valor.
 
 También hay que declarar la sustitución para eliminar o rehacer (`eliminar` y `crear`) un nodo que

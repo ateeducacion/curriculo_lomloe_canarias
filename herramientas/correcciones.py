@@ -24,7 +24,8 @@ aprobados que dan valores distintos al mismo campo del mismo nodo son un error
 (`correccion_en_conflicto`), también dentro de un fichero, y no se aplica ninguno de los dos.
 También lo son eliminar (o rehacer: eliminar y crear) un nodo que otra corrección toca, y
 crearlo dos veces con datos distintos. Entre dos correcciones se resuelve con `sustituye` en
-la que debe prevalecer; dentro de un fichero, dejando un solo valor.
+la que debe prevalecer; dentro de un fichero, dejando un solo valor. `sustituye` vale para la
+corrección entera: un choque nuevo entre dos correcciones ya relacionadas no da error.
 """
 import re
 from collections import defaultdict
