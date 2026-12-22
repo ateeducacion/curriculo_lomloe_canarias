@@ -7,7 +7,10 @@ día, si hay errores de validación no aceptados, si el RDF no cumple las formas
 queda alguna diferencia con los documentos sin explicar (`contrastar --estricto`).
 
 Si cambias algo en `herramientas/`, añade o ajusta su prueba en `tests/` (el lector de ODT
-se prueba con documentos mínimos construidos en memoria, ver `tests/conftest.py`).
+se prueba con documentos mínimos construidos en memoria, ver `tests/conftest.py`). Las
+correcciones y la identidad tienen además pruebas basadas en propiedades
+(`tests/test_propiedades.py`, con Hypothesis): inventan corpus y correcciones y comprueban, entre
+otras cosas, que el orden no cambia el resultado y que ningún conflicto pasa inadvertido.
 
 ## Registrar un documento oficial
 
@@ -96,6 +99,61 @@ python -m herramientas.construir
 
 y sube también los cambios de `datos/` e `informes/`. Si la corrección resuelve
 incidencias de `config/incidencias_aceptadas.yaml`, el informe lo indica: retíralas.
+
+### Cuando dos correcciones tocan lo mismo
+
+El orden de los ficheros no decide nada. Si dos correcciones aprobadas dan valores distintos al
+mismo campo del mismo nodo, la construcción se detiene con `correccion_en_conflicto` y no aplica
+ninguna de las dos. Se resuelve según el caso:
+
+- **En ficheros distintos:** decide cuál prevalece y decláralo en ella con el `id` de la otra,
+  entre comillas:
+
+  ```yaml
+  id: '0225'
+  estado: aprobada
+  aprobada_por: …
+  sustituye: ['0208']
+  ```
+
+  La 0225 manda solo donde las dos coinciden; el resto de la 0208 se sigue aplicando. Si A
+  sustituye a B y B a C, A también prevalece sobre C.
+
+  **Ojo al editar una corrección que ya sustituye a otra, o que ya está sustituida:** la
+  declaración vale para la corrección entera, no para un nodo concreto. Si añades un cambio que
+  choca con la otra, no habrá error: prevalecerá la que tiene `sustituye`. Antes de editarla,
+  revisa la columna «Sustituye a» del informe y comprueba que es lo que quieres.
+- **Dentro de un mismo fichero:** deja un solo valor.
+
+También hay que declarar la sustitución para eliminar o rehacer (`eliminar` y `crear`) un nodo que
+otra corrección toca, y para cambiar un campo que otra corrección puso al crear el nodo.
+
+| Regla | Nivel | Qué pasa |
+|---|---|---|
+| `correccion_en_conflicto` | error | Dos cambios aprobados se contradicen |
+| `sustitucion_no_valida` | error | `sustituye` no es una lista de `id` entre comillas, o el `id` no existe |
+| `sustitucion_circular` | error | Dos o más correcciones se sustituyen entre sí |
+| `correccion_id_repetido` | error | Dos correcciones aprobadas usan el mismo `id` |
+| `sustitucion_sin_efecto` | aviso | No coinciden en nada: la declaración sobra |
+
+El informe (`informes/resumen.md`) indica a cuáles sustituye cada corrección.
+
+## Reglas de cobertura
+
+La validación comprueba que al currículo no le falten piezas:
+
+| Regla (error) | Qué exige |
+|---|---|
+| `competencia_sin_criterios` | Cada competencia tiene al menos un criterio en cada curso en que se imparte su materia |
+| `bloque_sin_criterios` | Cada competencia que agrupa un bloque competencial tiene algún criterio en ese bloque |
+| `materia_curso_sin_saberes` | Cada materia tiene saberes básicos en cada uno de sus cursos |
+
+Si es la norma la que deja una competencia fuera de un curso, anótalo en
+`config/excepciones_cobertura.yaml` con la norma y el motivo. Hoy hay cuatro casos, los que
+señalan los propios decretos: las competencias 4 y 8 de Geografía e Historia en 4.º de la ESO
+(Decreto 30/2023) y la 9 y la 10 del Ámbito Lingüístico y Social en el segundo curso de los PDC
+(Decreto 86/2025). Una excepción que ya no hace falta también es un error
+(`excepcion_cobertura_no_valida`), para que la lista no se quede anticuada.
 
 ## Incorporar una exportación nueva de ProIDEAC
 

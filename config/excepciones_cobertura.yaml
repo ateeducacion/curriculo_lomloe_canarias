@@ -1,0 +1,31 @@
+# Competencias específicas que, según la norma, no se trabajan en algún curso de su materia.
+#
+# La validación exige que cada competencia tenga al menos un criterio de evaluación en cada curso
+# en que se imparte la materia (regla `competencia_sin_criterios`). Aquí van los casos en que es la
+# propia norma la que deja fuera la competencia: no son errores pendientes (esos irían en
+# incidencias_aceptadas.yaml), sino el currículo tal como se publicó. Cada entrada necesita la norma
+# y el motivo; si la competencia llega a tener criterios en ese curso, la validación pide quitarla.
+excepciones:
+  - competencia: ce:SGEHC4
+    cursos: ['curso:S04']
+    norma: decreto-30-2023
+    motivo: &geografia >-
+      Geografía e Historia: «se han establecido nueve competencias específicas para los tres primeros
+      cursos de la etapa […]. En 4.º de la ESO hay siete competencias específicas, que se concretan en
+      diecinueve criterios de evaluación». El documento oficial no incluye la 4 ni la 8 en 4.º.
+  - competencia: ce:SGEHC8
+    cursos: ['curso:S04']
+    norma: decreto-30-2023
+    motivo: *geografia
+  - competencia: ce:SMBSC9
+    cursos: ['curso:S04']
+    norma: decreto-86-2025
+    motivo: &ambito >-
+      Ámbito Lingüístico y Social: «se han establecido para el primer curso de los PDC diez
+      competencias específicas […]; y para el segundo curso de los PDC, ocho competencias específicas,
+      que se concretan en un total de veintidós criterios de evaluación». El documento oficial no
+      incluye la 9 ni la 10 en el segundo curso (4.º de la ESO).
+  - competencia: ce:SMBSC10
+    cursos: ['curso:S04']
+    norma: decreto-86-2025
+    motivo: *ambito

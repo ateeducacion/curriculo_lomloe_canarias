@@ -40,6 +40,7 @@ config/
   corpus.yaml              identificación del corpus, su base, licencia y base de las URIs
   materias.csv             catálogo de materias: código, denominación, cursos, documento
   descriptores.csv         descriptores operativos / competencias clave por etapa
+  excepciones_cobertura.yaml  competencias que la norma deja fuera de algún curso
   notas_contraste.yaml     diferencias con los documentos que se justifican con una nota
   incidencias_aceptadas.yaml  errores conocidos que no bloquean la CI (hoy, ninguno)
 correcciones/              una corrección por fichero, con motivo, fuente y estado
@@ -71,13 +72,14 @@ exportación ProIDEAC ──► importar ──► aplicar correcciones aprobada
   coincide exactamente con lo que producen.
 - **No se edita la exportación de origen.** Los errores se arreglan con ficheros en
   `correcciones/`, que documentan el motivo y la fuente, y que solo se aplican cuando
-  están aprobados.
+  están aprobados. Si dos se contradicen, la construcción falla hasta que una declare que
+  [sustituye a la otra](docs/contribuir.md#cuando-dos-correcciones-tocan-lo-mismo).
 - **Ninguna diferencia sin explicar.** La CI falla si el contraste con los documentos deja
   alguna diferencia sin corrección ni explicación.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt          # requirements.txt + pytest
+pip install -r requirements-dev.txt          # requirements.txt + pytest e Hypothesis
 
 python -m herramientas.construir             # regenera datos/ e informes/
 python -m herramientas.construir --comprobar # comprueba que datos/ está al día (CI)

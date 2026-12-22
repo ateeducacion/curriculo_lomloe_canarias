@@ -2,6 +2,9 @@
 
 Nivel «error»: el corpus no debería publicarse con ese problema, salvo que figure en
 config/incidencias_aceptadas.yaml. Nivel «aviso»: se informa, pero no bloquea.
+
+Las reglas de cobertura (`_cobertura`) comprueban que no falten piezas. Los casos en que la norma
+deja una competencia fuera de un curso están en config/excepciones_cobertura.yaml.
 """
 import re
 from collections import defaultdict
@@ -25,7 +28,56 @@ def _ciclo(curso):
     return curso
 
 
-def validar(corpus, descriptores_validos):
+def _cobertura(nodos, excepciones, a):
+    """Que el currículo esté completo: lo que cada decreto promete tiene que estar en el corpus.
+
+    - Cada competencia tiene al menos un criterio en cada curso de su materia: su grado de
+      consecución en cada nivel «viene determinado por los criterios de evaluación» (artículo 2
+      de los decretos 196/2022, 211/2022 y 30/2023).
+    - Cada competencia que agrupa un bloque competencial tiene algún criterio en ese bloque,
+      que «integra» las competencias y sus criterios.
+    - Cada materia en un curso tiene saberes básicos.
+    """
+    vigentes = [n for n in nodos.values() if not n.get('obsoleto')]
+    criterios = [n for n in vigentes if n['tipo'] == 'CriterioEvaluacion']
+    por_curso = {(n.get('broader'), n.get('curso')) for n in criterios}
+    por_bloque = {(n.get('broader'), n.get('bloque')) for n in criterios}
+    con_saberes = {n.get('materia_curso') for n in vigentes if n['tipo'] == 'SaberBasico'}
+
+    exceptuadas = set()
+    for e in excepciones:
+        ce = e.get('competencia')
+        for dato in ('norma', 'motivo'):
+            if not e.get(dato):
+                a('excepcion_cobertura_no_valida', 'error', ce, f'A la excepción le falta «{dato}»')
+        if ce not in nodos:
+            a('excepcion_cobertura_no_valida', 'error', ce, 'La competencia de la excepción no existe')
+            continue
+        for curso in e.get('cursos') or []:
+            exceptuadas.add((ce, curso))
+            if curso not in nodos.get(nodos[ce].get('materia'), {}).get('cursos', []):
+                a('excepcion_cobertura_no_valida', 'error', ce, f'La materia no se imparte en {curso}')
+            elif (ce, curso) in por_curso:
+                a('excepcion_cobertura_no_valida', 'error', ce,
+                  f'La competencia sí tiene criterios en {curso}: quita la excepción')
+
+    for n in vigentes:
+        if n['tipo'] == 'CompetenciaEspecifica':
+            faltan = [c for c in nodos.get(n.get('materia'), {}).get('cursos', [])
+                      if (n['id'], c) not in por_curso and (n['id'], c) not in exceptuadas]
+            if faltan:
+                a('competencia_sin_criterios', 'error', n['id'],
+                  f"Sin ningún criterio de evaluación en {', '.join(faltan)}, donde se imparte la materia")
+        elif n['tipo'] == 'BloqueCompetencial':
+            faltan = [ce for ce in n.get('agrupa', []) if (ce, n['id']) not in por_bloque]
+            if faltan:
+                a('bloque_sin_criterios', 'error', n['id'],
+                  f"Agrupa {', '.join(faltan)}, pero no contiene ningún criterio suyo")
+        elif n['tipo'] == 'MateriaCurso' and n['id'] not in con_saberes:
+            a('materia_curso_sin_saberes', 'error', n['id'], 'La materia no tiene saberes básicos en este curso')
+
+
+def validar(corpus, descriptores_validos, excepciones_cobertura=()):
     av = []
 
     def a(regla, nivel, nodo, detalle):
@@ -54,6 +106,8 @@ def validar(corpus, descriptores_validos):
             a('padre_obsoleto', 'error', n['id'], f"Cuelga de {n['broader']}, que está retirado")
         if nodos.get(n.get('sustituido_por'), {}).get('obsoleto'):
             a('sustituto_obsoleto', 'error', n['id'], f"Su sustituto {n['sustituido_por']} también está retirado")
+
+    _cobertura(nodos, excepciones_cobertura, a)
 
     criterios_por_ce_curso = defaultdict(list)
     explicaciones = defaultdict(list)
