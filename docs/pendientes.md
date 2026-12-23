@@ -31,6 +31,15 @@ en origen:
 - **Rúbricas (ODT y BOC), Ámbito Científico-Tecnológico, 2.º PDC, criterios 1.1 y 3.1:** los cuatro
   descriptores son los de 1.º PDC, aunque el criterio cambia. El 3.1, por ejemplo, añade la
   resiliencia y la autoestima, que no aparecen en ellos. Se publican tal cual. ¿Errata?
+- **Rúbricas, Lengua Castellana y Literatura, primer ciclo de Primaria, criterios 4.1 y 4.2:**
+  comparten descriptores con los del segundo ciclo, aunque el criterio cambia: en el 4.1, todos
+  menos «Insuficiente»; en el 4.2, «Insuficiente» y «Suficiente/Bien». Los del primer ciclo piden
+  lo que solo añade el criterio del segundo: inferencias para superar la interpretación literal
+  (4.1) e iniciarse en la evaluación de la calidad y la fiabilidad (4.2). Se publican tal cual.
+  ¿Errata?
+- **Rúbricas, Lengua Extranjera, segundo ciclo de Primaria, criterio 5.4:** el descriptor de
+  «Sobresaliente» es el del tercer ciclo («transfiere […] de manera guiada»; los otros tres dicen
+  «aplica […] de manera pautada»). Se publica tal cual. ¿Errata?
 - **Rúbricas, Segunda Lengua Extranjera, tercer ciclo de Primaria, criterio 2.2:** «Insuficiente» y
   «Suficiente/Bien» tienen el mismo descriptor. Se publican tal cual.
 - **Rúbricas, texto de los criterios:** en 213 criterios, sobre todo de Primaria, el que imprime la
