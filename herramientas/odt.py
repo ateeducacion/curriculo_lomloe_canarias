@@ -35,8 +35,10 @@ def _texto(el):
             if c.tail:
                 out.append(c.tail)
     rec(el)
-    # Los espacios de no separación del documento se tratan como espacios normales.
-    return unicodedata.normalize('NFC', re.sub(r'[ \t\r\n\xa0]+', ' ', ''.join(out)).strip(' '))
+    # Los espacios de no separación y los largos (U+2003) se tratan como espacios normales; los de
+    # ancho cero se quitan.
+    texto = ''.join(out).replace('\u200b', '')
+    return unicodedata.normalize('NFC', re.sub(r'[ \t\r\n\xa0\u2003]+', ' ', texto).strip(' '))
 
 
 def _secuencia(cuerpo):

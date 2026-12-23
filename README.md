@@ -35,16 +35,18 @@ fuentes/
   manifiesto.yaml          normas y documentos oficiales (enlace, fichero local, sha256)
   proideac/exportacion-1/  exportación de ProIDEAC usada como base
   documentos/<etapa>/      ODT oficiales descargados (105)
+  rubricas/<etapa>/        ODT oficiales de las rúbricas de Primaria y ESO (51)
   boletines/               texto de los decretos publicados en el BOC
 config/
   corpus.yaml              identificación del corpus, su base, licencia y base de las URIs
   materias.csv             catálogo de materias: código, denominación, cursos, documento
   descriptores.csv         descriptores operativos / competencias clave por etapa
   excepciones_cobertura.yaml  competencias que la norma deja fuera de algún curso
+  excepciones_rubricas.yaml   rúbricas oficiales con erratas de encabezado, número o descriptores
   notas_contraste.yaml     diferencias con los documentos que se justifican con una nota
   incidencias_aceptadas.yaml  errores conocidos que no bloquean la CI (hoy, ninguno)
 correcciones/              una corrección por fichero, con motivo, fuente y estado
-datos/                     corpus construido: un JSON por materia (+ niveles.json)
+datos/                     corpus construido: un JSON por materia (+ niveles.json y rubricas.json)
 esquema/                   JSON Schema del corpus y formas SHACL del RDF
 vocabulario/               vocabulario RDF del corpus (cur.ttl)
 herramientas/              importación, corrección, validación, contraste, construcción y RDF
@@ -104,6 +106,8 @@ Cada versión se publica como *release* de GitHub con:
 
 - `curriculo.json` y `curriculo.json.sha256`: el corpus completo; es lo que deben consumir
   otros sistemas.
+- `rubricas.json` y `rubricas.json.sha256`: las rúbricas oficiales de los criterios de Primaria y
+  ESO. Ver [`docs/modelo.md`](docs/modelo.md#rúbricas-oficiales).
 - `curriculo-csv.zip`: un CSV por tipo de nodo, para revisión o herramientas de hoja de cálculo.
 - `curriculo.ttl` y `curriculo.ttl.sha256`: el corpus como datos enlazados (SKOS en Turtle), y
   `cur.ttl`, el vocabulario de sus clases y propiedades (importable en Omeka S). Ver

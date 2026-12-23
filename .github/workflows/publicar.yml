@@ -60,6 +60,7 @@ jobs:
           } > notas.md
           gh release create "$GITHUB_REF_NAME" \
             dist/curriculo.json dist/curriculo.json.sha256 dist/curriculo-csv.zip \
+            dist/rubricas.json dist/rubricas.json.sha256 \
             dist/curriculo.ttl dist/curriculo.ttl.sha256 dist/cur.ttl \
             --title "Currículo LOMLOE Canarias $GITHUB_REF_NAME" \
             --notes-file notas.md

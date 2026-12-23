@@ -1,7 +1,8 @@
 """Registra en el manifiesto los documentos oficiales descargados a mano.
 
 Flujo: descarga el ODT desde la página oficial con el navegador, guárdalo en
-fuentes/documentos/<etapa>/ con el mismo nombre que en la URL y ejecuta:
+fuentes/documentos/<etapa>/ (o en fuentes/rubricas/<etapa>/, si es de rúbricas) con el mismo
+nombre que en la URL y ejecuta:
 
     python -m herramientas.registrar_fuentes
 
@@ -25,10 +26,13 @@ def main():
     hoy = datetime.date.today().isoformat()
     cambios, pendientes = 0, []
     carpeta = {k: v[3] for k, v in ETAPAS.items()}
-    for doc in man['documentos']:
+    # `fichero` es relativo a fuentes/documentos/ en los currículos y a fuentes/ en las rúbricas.
+    entradas = [(d, FUENTES / 'documentos', '') for d in man['documentos']]
+    entradas += [(d, FUENTES, 'rubricas/') for d in man.get('rubricas') or []]
+    for doc, base, prefijo in entradas:
         nombre = doc['url_odt'].rsplit('/', 1)[1]
-        rel = f"{carpeta[doc['etapa']]}/{nombre}"
-        local = FUENTES / 'documentos' / rel
+        rel = f"{prefijo}{carpeta[doc['etapa']]}/{nombre}"
+        local = base / rel
         if not local.exists():
             pendientes.append(doc['id'])
             continue

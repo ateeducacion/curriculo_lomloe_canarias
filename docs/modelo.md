@@ -52,6 +52,35 @@ Matemáticas de 1.º ESO son los que tienen `materia_curso: asig:SMAT01`).
    cambie de tipo es un error. `accion: eliminar` solo se usa antes de la 1.0,
    para limpiar nodos que nunca se publicaron.
 
+## Rúbricas oficiales
+
+`rubricas.json` es un fichero aparte de `curriculo.json`, con la misma versión:
+
+```json
+{
+  "version": "X.Y.Z",
+  "niveles": ["Insuficiente", "Suficiente/Bien", "Notable", "Sobresaliente"],
+  "fuentes": {"rubricas-eso-musica": {"titulo": "…", "url": "…", "sha256": "…"}},
+  "rubricas": [
+    {"criterios": ["crit:SMUS01CE1.1"], "fuente": "rubricas-eso-musica", "descriptores": ["…", "…", "…", "…"]}
+  ]
+}
+```
+
+- `descriptores` sigue el orden de `niveles`. Es el texto del ODT de la Consejería, sin corregir:
+  algunos empiezan por el número del criterio («1.1 Reconoce…»). Los párrafos de una celda se unen
+  con un espacio.
+- El texto es el del ODT, no el del BOC. Las diferencias encontradas están en
+  [`pendientes.md`](pendientes.md#diferencias-de-las-rúbricas-con-el-boc).
+- `criterios` tiene más de un elemento cuando la rúbrica vale para varios: los dos cursos de un
+  ciclo de Primaria y los idiomas de Segunda Lengua Extranjera. Cada criterio está como mucho en
+  una rúbrica.
+- Los ámbitos de diversificación (PDC) de 1.º y 2.º son los de 3.º y 4.º de la ESO.
+- Solo se incluyen las rúbricas de Primaria y ESO. La Consejería también publica las de Infantil
+  (anexo I de la resolución de 2 de octubre de 2026), que no están aquí.
+- Un criterio de Primaria o ESO que no aparece está explicado en `config/excepciones_rubricas.yaml`.
+  Si falta sin explicación, la construcción falla (`criterio_sin_rubrica`).
+
 ## Datos enlazados (RDF)
 
 `python -m herramientas.exportar_rdf` (y `construir --dist`) genera `curriculo.ttl`: el corpus
