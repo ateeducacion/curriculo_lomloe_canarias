@@ -64,10 +64,14 @@ excluye. Los descriptores no se corrigen.
 
 ## Textos del BOC
 
-`fuentes/boletines/` guarda el texto de cada decreto tal como lo extrae `pdftotext` (poppler,
+`fuentes/boletines/` guarda el texto de cada norma tal como lo extrae `pdftotext` (poppler,
 sin opciones) del PDF del BOC. El enlace y el sha256 del PDF están en el manifiesto
 (`boletin_pdf`, `boletin_pdf_sha256`). Sirven para decidir qué versión de un texto es la
 publicada cuando el documento y la exportación no coinciden.
+
+En las resoluciones de las rúbricas, `pdftotext` mezcla las líneas de los cuatro descriptores,
+que van en columnas: una frase puede no aparecer seguida. Busca la página por su número y, si hay
+dudas, mira el PDF.
 
 ## Crear una materia que no está en la exportación
 

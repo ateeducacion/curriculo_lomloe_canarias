@@ -1,4 +1,7 @@
+import re
+
 from herramientas.boletin import Boletin
+from herramientas.comun import FUENTES, leer_yaml
 
 TEXTO = '''Boletín Oficial de Canarias núm. 58
 Jueves 23 de marzo de 2023
@@ -61,3 +64,16 @@ def test_numeros_de_criterio():
     apariciones = b.numeros('Valorar la diversidad lingüística y cultural de Canarias con respeto.', n=8)
     assert [(n, i) for _, n, i in apariciones] == [('5.1', 10), (None, 8)]
     assert b.numeros('Texto que no está.') == []
+
+
+def test_todas_las_normas_tienen_el_texto_del_boc():
+    """Cada norma del manifiesto, y cada corrección, registra su PDF y el texto extraído de él."""
+    normas = leer_yaml(FUENTES / 'manifiesto.yaml')['normas']
+    for n in normas + [c for n in normas for c in n.get('correcciones', [])]:
+        quien = n.get('id') or n['boletin']
+        assert re.fullmatch('[0-9a-f]{64}', n.get('boletin_pdf_sha256', '')), quien
+        # boc-a-2025-107-2005.pdf: el texto empieza con ese número de boletín y contiene ese anuncio.
+        numero, anuncio = re.search(r'/boc-a-\d{4}-0*(\d+)-(\d+)\.pdf$', n['boletin_pdf']).groups()
+        inicio = (FUENTES / n['boletin_texto']).read_text(encoding='utf-8')[:1000]
+        assert re.search(rf'Boletín Oficial de Canarias núm\. {numero}$', inicio, re.M), quien
+        assert re.search(rf'^{anuncio}\b', inicio, re.M), quien
