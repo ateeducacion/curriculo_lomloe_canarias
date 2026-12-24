@@ -1,4 +1,4 @@
-# Informe de construcción — versión 1.1.6
+# Informe de construcción — versión 1.1.7
 
 ## Nodos
 
