@@ -78,7 +78,8 @@ el enunciado de la 1).
 
 `rubricas.json` tiene el texto de los ODT. Se compararon los descriptores de sus 1155 tablas con los
 del BOC (núm. 107, de 2 de junio de 2025, y núm. 209, de 20 de octubre de 2026), sin contar tildes,
-mayúsculas ni puntuación. Se encontraron estas diferencias:
+mayúsculas ni puntuación. El texto del BOC está en `fuentes/boletines/resolucion-rubricas-2025.txt` y
+`resolucion-rubricas-2026.txt`. Se encontraron estas diferencias:
 
 | Rúbrica | Página del BOC | ODT | BOC |
 |---|---|---|---|

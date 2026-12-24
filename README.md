@@ -36,7 +36,7 @@ fuentes/
   proideac/exportacion-1/  exportación de ProIDEAC usada como base
   documentos/<etapa>/      ODT oficiales descargados (105)
   rubricas/<etapa>/        ODT oficiales de las rúbricas de Primaria y ESO (51)
-  boletines/               texto de los decretos publicados en el BOC
+  boletines/               texto de los decretos y las resoluciones publicados en el BOC
 config/
   corpus.yaml              identificación del corpus, su base, licencia y base de las URIs
   materias.csv             catálogo de materias: código, denominación, cursos, documento
